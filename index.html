@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bank Tracker UI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="side-panel">
+      <div class="brand">
+        <div class="brand-mark">B</div>
+        <div>
+          <h1>BankTrack</h1>
+          <p>Income & Expense Dashboard</p>
+        </div>
+      </div>
+
+      <div class="account-card">
+        <span>Current Balance</span>
+        <h2 id="current-balance">$0.00</h2>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-item income">
+          <span>Income</span>
+          <strong id="total-income">$0</strong>
+        </div>
+        <div class="summary-item expense">
+          <span>Expense</span>
+          <strong id="total-expense">$0</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="top-nav">
+        <div class="search-box">
+          <input type="search" placeholder="Search transactions" />
+        </div>
+        <div class="profile-card">
+          <div class="profile-avatar">R</div>
+          <div>
+            <span>Hello,</span>
+            <strong>Roahan</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="content-header">
+        <div>
+          <h2>Track Income & Expenses</h2>
+          <p>Start from zero and add your first transaction.</p>
+        </div>
+        <button class="primary-btn" id="add-transaction-btn">Add Transaction</button>
+      </section>
+
+      <section class="transaction-section">
+        <div class="section-title">
+          <h3>Recent Transactions</h3>
+          <span>Updated 5 minutes ago</span>
+        </div>
+
+        <div class="transaction-table-wrapper">
+          <table class="transaction-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody id="transaction-list">
+              <tr class="empty-row">
+                <td colspan="4">No transactions yet. Add your first income or expense.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="modal-backdrop hidden" id="transaction-modal">
+        <div class="modal-card">
+          <div class="modal-header">
+            <h3>Add a Transaction</h3>
+            <button class="icon-btn" id="close-modal">✕</button>
+          </div>
+          <form id="transaction-form" class="transaction-form">
+            <label>
+              Description
+              <input type="text" id="desc" placeholder="Enter description" required />
+            </label>
+            <label>
+              Amount
+              <input type="number" id="amount" placeholder="0.00" step="0.01" required />
+            </label>
+            <label>
+              Category
+              <select id="category" required>
+                <option value="Income">Income</option>
+                <option value="Expense">Expense</option>
+              </select>
+            </label>
+            <label>
+              Date
+              <input type="date" id="date" required />
+            </label>
+            <button type="submit" class="primary-btn">Save Transaction</button>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
